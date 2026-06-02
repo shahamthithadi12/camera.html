@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LensCraft Camera Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #f7f7f7;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ff7b00;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li {
+      position: relative;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 35px;
+      left: 0;
+      background: white;
+      color: #111;
+      width: 180px;
+      border-radius: 10px;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .dropdown div {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    nav ul li:hover .dropdown {
+      display: block;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 70px 8%;
+      background: white;
+      gap: 40px;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 25px;
+      max-width: 500px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #ff7b00;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .hero img {
+      width: 500px;
+      border-radius: 20px;
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      font-size: 32px;
+      margin-bottom: 30px;
+    }
+
+    .categories,
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #ff7b00;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .seo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      background: white;
+      border-radius: 20px;
+      padding: 50px;
+    }
+
+    .seo img {
+      width: 100%;
+      border-radius: 18px;
+      height: 400px;
+      object-fit: cover;
+    }
+
+    .promo {
+      background: linear-gradient(135deg, #111, #333);
+      color: white;
+      text-align: center;
+      border-radius: 20px;
+      padding: 60px 30px;
+    }
+
+    .promo h2 {
+      font-size: 40px;
+      margin-bottom: 15px;
+    }
+
+    .newsletter {
+      background: white;
+      text-align: center;
+      border-radius: 20px;
+      padding: 50px 20px;
+      margin-top: 40px;
+    }
+
+    .newsletter input {
+      padding: 14px;
+      width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-right: 10px;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      padding: 50px 8%;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    footer h4 {
+      margin-bottom: 15px;
+      color: #ff7b00;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer ul li {
+      margin-bottom: 10px;
+      color: #ddd;
+    }
+
+    @media(max-width: 900px) {
+      .hero,
+      .seo {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .hero img {
+        width: 100%;
+      }
+
+      .seo {
+        display: block;
+      }
+
+      .seo img {
+        margin-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LensCraft</div>
+
+  <nav>
+    <ul>
+      <li>
+        Cameras
+        <div class="dropdown">
+          <div>DSLR Cameras</div>
+          <div>Mirrorless Cameras</div>
+          <div>Cinema Cameras</div>
+          <div>Action Cameras</div>
+        </div>
+      </li>
+      <li>Lenses</li>
+      <li>Accessories</li>
+      <li>Deals</li>
+      <li>Brands</li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Capture Life As It Happens</h1>
+    <p>Explore premium cameras, lenses, and accessories designed for creators, professionals, and photography lovers.</p>
+    <a href="#" class="btn">Shop Now</a>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop" alt="Camera Banner">
+</section>
+
+<section>
+  <h2 class="section-title">Shop by Category</h2>
+
+  <div class="categories">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>DSLR Cameras</h3>
+        <p>Professional image quality with powerful controls.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1502920917128-1aa500764ce7?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Mirrorless Cameras</h3>
+        <p>Compact performance built for creators and travelers.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512790182412-b19e6d62bc39?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Accessories</h3>
+        <p>Tripods, bags, flashes, batteries, and more.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Featured Products</h2>
+
+  <div class="products">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1516724562728-afc824a36e84?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Sony A7 IV</h3>
+        <p>★★★★★</p>
+        <p class="price">₹2,09,990</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Canon EOS R6</h3>
+        <p>★★★★★</p>
+        <p class="price">₹1,89,990</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1495707902641-75cac588d2e9?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Nikon Z6 II</h3>
+        <p>★★★★☆</p>
+        <p class="price">₹1,75,000</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-content">
+        <h3>Fujifilm X-T5</h3>
+        <p>★★★★★</p>
+        <p class="price">₹1,69,999</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="seo">
+    <div>
+      <h2 class="section-title">Why Choose LensCraft?</h2>
+      <p>
+        LensCraft is designed for people who love photography and want reliable gear for every moment. Our store offers DSLR cameras, mirrorless systems, lenses, tripods, lighting equipment, and accessories from trusted brands. Whether someone is just beginning photography or already working professionally, the collection includes products for different styles and budgets. Customers can explore travel cameras, content creation tools, and advanced photography equipment in one place. LensCraft focuses on simple shopping, secure payments, and fast delivery to make the online experience smooth and convenient. Seasonal offers and featured collections help customers discover the latest products at competitive prices. The website layout is clean, easy to navigate, and designed to help visitors quickly find the right camera gear. LensCraft combines modern ecommerce design with practical functionality for everyday users.
+      </p>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1200&auto=format&fit=crop" alt="Photography">
+  </div>
+</section>
+
+<section>
+  <div class="promo">
+    <h2>Weekend Camera Deals</h2>
+    <p>Save up to 30% on selected cameras, lenses, and accessories.</p>
+    <br>
+    <a href="#" class="btn">Explore Deals</a>
+  </div>
+
+  <div class="newsletter">
+    <h2 class="section-title">Subscribe to Our Newsletter</h2>
+    <p>Get updates on new arrivals, special offers, and photography tips.</p>
+    <br>
+    <input type="email" placeholder="Enter your email">
+    <a href="#" class="btn">Subscribe</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li>Home</li>
+        <li>Shop</li>
+        <li>Deals</li>
+        <li>Support</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Categories</h4>
+      <ul>
+        <li>DSLR Cameras</li>
+        <li>Mirrorless</li>
+        <li>Accessories</li>
+        <li>Lenses</li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Social Media</h4>
+      <ul>
+        <li>Instagram</li>
+        <li>Facebook</li>
+        <li>YouTube</li>
+        <li>Twitter/X</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
